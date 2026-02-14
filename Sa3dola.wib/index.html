@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA3DOLA</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ====== BODY ====== */
+body{
+  margin:0;
+  padding:0;
+  background:#000;
+  font-family:'Orbitron',sans-serif;
+  color:white;
+  overflow:hidden;
+  text-align:center;
+  cursor:default;
+}
+
+/* Video Background */
+#bgVideo{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  opacity:0.3;
+}
+
+/* Grid Overlay */
+body::after{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,255,255,0.05),
+    rgba(0,255,255,0.05) 1px,
+    transparent 1px,
+    transparent 40px
+  );
+  z-index:-1;
+}
+
+/* ====== LOADING SCREEN ====== */
+#loader{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+}
+
+.loader-text{
+  font-size:30px;
+  animation:glitch 1s infinite;
+}
+
+@keyframes glitch{
+  0%{text-shadow:2px 2px red;}
+  50%{text-shadow:-2px -2px cyan;}
+  100%{text-shadow:2px 2px red;}
+}
+
+/* ====== MAIN CONTENT ====== */
+.container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* Logo Image */
+.logo{
+  width:220px;
+  animation:float 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px cyan);
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+  100%{transform:translateY(0);}
+}
+
+/* Name Glitch */
+h1{
+  font-size:50px;
+  margin:20px 0;
+  animation:glitch 1s infinite;
+}
+
+/* Music Toggle */
+#musicToggle{
+  margin-bottom:20px;
+  cursor:pointer;
+  font-size:32px;
+  color:white;
+  transition:0.3s;
+}
+#musicToggle:hover{
+  color:cyan;
+  transform:scale(1.2) rotate(-5deg);
+}
+
+/* Social Icons */
+.socials a{
+  display:inline-block;
+  margin:15px;
+  font-size:32px;
+  color:white;
+  transition:0.3s;
+}
+.socials a:hover{
+  transform:scale(1.3) rotate(-10deg);
+  color:cyan;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Video Background -->
+<video autoplay muted loop id="bgVideo">
+  <source src="bg.mp4" type="video/mp4">
+</video>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-text">LOADING SA3DOLA...</div>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+  <!-- Music Toggle -->
+  <div id="musicToggle">
+    <i class="fas fa-music"></i>
+  </div>
+
+  <img src="logo.png" class="logo">
+
+  <h1>SA3DOLA</h1>
+
+  <div class="socials">
+    <a href="https://www.instagram.com/sa3dolaa" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.youtube.com/@Sa3dola" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://www.tiktok.com/@sa3dollaa" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.facebook.com/Sa3dolaa" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://kick.com/sa3dola" target="_blank"><i class="fa-brands fa-kick"></i></a>
+    <a href="https://discord.gg/Es8uX8khJc" target="_blank"><i class="fab fa-discord"></i></a>
+    <a href="https://www.whatsapp.com/channel/0029Vabs0vI4IBhL0ZMqwT07" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="instapay" target="_blank"><i class="fas fa-credit-card"></i></a>
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Loader */
+window.onload=function(){
+  setTimeout(function(){
+    document.getElementById("loader").style.display="none";
+  },2000);
+}
+
+/* Play music on first click anywhere */
+const music = document.getElementById("bgMusic");
+document.body.addEventListener("click",function(){
+  if(music.paused) music.play();
+},{once:true});
+
+/* Music toggle button */
+const toggle = document.getElementById("musicToggle");
+toggle.addEventListener("click", function(e) {
+    e.stopPropagation(); // منع تشغيل الموسيقى تلقائي عند الضغط على الأيقونة
+    if (music.paused) {
+        music.play();
+        toggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+    } else {
+        music.pause();
+        toggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+    }
+});
+</script>
+
+</body>
+</html>
